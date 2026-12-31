@@ -18,7 +18,7 @@ module("homeassistant.helpers.update_coordinator", CoordinatorEntity=type("Entit
 import homeassistant.const as const
 const.EntityCategory=SimpleNamespace(DIAGNOSTIC="diagnostic")
 const.UnitOfEnergy=SimpleNamespace(KILO_WATT_HOUR="kWh")
-from china_southern_power_grid_stat import readings as r, sensor as s, csg_client as api
+from csg_power_grid_plus import readings as r, sensor as s, csg_client as api
 
 DATE=dt.date(2026,12,31)
 STAMP="2026-12-31T16:11:40+08:00"

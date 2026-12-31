@@ -25,7 +25,7 @@ class PackagingTest(unittest.TestCase):
         config = read_json(COMPONENT / "manifest.json")
         self.assertEqual(config["domain"], DOMAIN)
         self.assertTrue(config["config_flow"])
-        self.assertEqual(config["version"], "2.0.0")
+        self.assertEqual(config["version"], "2.1.0")
         self.assertIn("pangweili123/ha-csg-power-grid", config["documentation"])
         self.assertEqual(read_json(ROOT / "hacs.json")["homeassistant"], "2026.2.3")
 

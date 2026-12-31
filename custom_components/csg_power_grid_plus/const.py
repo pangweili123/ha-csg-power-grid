@@ -1,10 +1,11 @@
+# Modified 2026-12-31 for CSG Power Grid Plus v2.1.0. See NOTICE.md.
 """Constants for the China Southern Power Grid Statistics integration."""
 
 from datetime import timedelta
 
 from .csg_client import LoginType
 
-DOMAIN = "china_southern_power_grid_stat"
+DOMAIN = "csg_power_grid_plus"
 
 # config flow
 # main account (phone number)

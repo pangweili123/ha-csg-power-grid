@@ -1,14 +1,14 @@
-# Using China Southern Power Grid Statistics
+# Using CSG Power Grid Plus
 
-This guide covers v2.0.0 of `pangweili123/ha-csg-power-grid`, a Home Assistant integration installed as a HACS custom repository. It is derived from `CubicPill/china_southern_power_grid_stat` v1.2.0. For initial setup, upgrades, or linking a billing account, see the [installation guide](install.en.md). [Back to the project README](../README.en.md)
+This guide covers v2.1.0 of `pangweili123/ha-csg-power-grid`, under the `csg_power_grid_plus` domain. For initial setup, migration, or adding a billing account, see the [installation guide](install.en.md). [Project home](../README.en.md)
 
 ## Find your devices and entities
 
-After signing in to China Southern Power Grid, go to **Settings → Devices & services → Integrations**. Open the configuration options for China Southern Power Grid Statistics and choose **Add a linked billing account** (`添加已绑定的缴费号`). Each added billing account creates one device with 16 reading sensors and 5 diagnostic sensors. These devices and entities appear after you select a billing account.
+After signing in to China Southern Power Grid, go to **Settings → Devices & services → Integrations**. Open the configuration options for **CSG Power Grid Plus** and choose **Add a linked billing account** (`添加已绑定的缴费号`). Each added billing account creates one device with 16 reading sensors and 5 diagnostic sensors. Devices and entities appear after you add or import a billing account.
 
 Open a device from the integration page to see its entities. Go to **Developer tools → States** and look up an entity to find its `entity_id`, state, and attributes. Each billing account has its own sensors and cache. Choose entities from the same device when building a dashboard card for that account.
 
-The suffixes in the tables below belong to the integration's internal `unique_id`. Home Assistant assigns a separate `entity_id` that you can rename in the entity settings. Use the actual `entity_id` from your installation in dashboards and automations.
+The suffixes in the tables below belong to the integration's internal `unique_id`. Home Assistant assigns a separate `entity_id` that you can rename in the entity settings. Use the actual `entity_id` from your Plus installation in dashboards and automations. After migrating, match the new entities to their billing accounts and update your references manually. Legacy history and snapshots stay with the old setup.
 
 ## 16 reading sensors
 
@@ -93,7 +93,7 @@ Look for these entities in the device's diagnostics section. Home Assistant disp
 - **Automatic refresh** runs every four hours by default. In the integration's configuration options, choose **Settings** (`参数设置`) and change **Update interval in seconds** (`更新间隔（秒）`). The minimum is 60 seconds. A query that is already scheduled can still follow the previous timing. The integration also checks period changes after midnight in China Standard Time. Readings already checked that day for the previous month and year are usually reused.
 - **Retries** can run sooner after certain connection failures, with increasing delays if failures continue. HTTP 429 means the provider is rate limiting requests. The next automatic query will wait at least one hour. Check **Next retry** (`下次重试`) and wait for that attempt.
 - **To check once on demand**, go to **Developer tools → Actions**, select `homeassistant.update_entity`, and run it once for a reading sensor on the device. The sensor shares the query with the other billing accounts in the same integration entry. For an expired session, complete reauthentication first. After HTTP 429, wait for the automatic retry.
-- **To upgrade**, open this repository in HACS, choose the release to install, and restart Home Assistant. See the [installation guide](install.en.md) for how to upgrade an existing installation and preserve entity bindings.
+- **To upgrade Plus**, use the same Marketplace, HACS, or manual source as your current installation. Back up first, then restart and verify the devices and entities after updating. If you are coming from this repository's v2.0.0 or CubicPill's original integration, follow the [migration instructions](install.en.md#migrate-from-a-legacy-version) first.
 - **To reauthenticate**, open the prompt for the existing integration in **Settings → Devices & services**. Sign in with the original China Southern Power Grid account. Available methods are SMS, SMS with a password, or QR sign-in via the CSG app, WeChat, or Alipay. After confirming the QR sign-in on your phone, submit the Home Assistant form. If the code expires, select the refresh checkbox and scan the new code. When the account is verified, the integration updates the session and reloads the existing entry, keeping the billing accounts and entity bindings.
 
 ## Add native Home Assistant dashboard cards
@@ -108,7 +108,7 @@ You can also copy the [English dashboard example](../examples/dashboard.en.yaml)
 
 | Symptom | What to check |
 | --- | --- |
-| You signed in but see no device | Add a billing account in the integration options. If the list is empty, check the billing account links in the CSG app and see whether that billing account is already added under another CSG entry in Home Assistant. |
+| You signed in but see no device | Add a billing account in the integration options. If the list is empty, check the billing account links in the CSG app and see whether that billing account is already added under another Plus entry in Home Assistant. |
 | Old values appear after startup or the entities take time to load | Wait for Home Assistant to finish startup and the first query. During a temporary CSG outage, accounts with a local cache can show applicable saved values. For a fresh setup without a cache, Home Assistant waits to retry initialization. If a reauthentication prompt appears, follow it. |
 | Yesterday's usage is missing but latest daily usage has a value | Check `latest_day_date`. If that date is earlier than yesterday, wait for the provider to publish yesterday's data. |
 | Usage is visible while charges or tier readings are missing | Check `missing`, `cached_fields`, and the last-error sensor. Then check the matching billing account and date or period in the CSG app for charges or tier information. Daily usage, charges, and bills may be published at different times. |
@@ -118,6 +118,6 @@ You can also copy the [English dashboard example](../examples/dashboard.en.yaml)
 
 ## Privacy and issue reports
 
-Home Assistant's integration configuration contains the CSG session, phone number, and linked billing account details. The v2 flow uses a password only during sign-in and omits it from newly created settings. Successful reauthentication also removes any password field retained in the old entry. The reading cache is kept per billing account and integration entry. It contains readings and timestamps and excludes login credentials. Home Assistant history and backups may also hold that data.
+Home Assistant's integration configuration contains the CSG session, phone number, and linked billing account details. Plus uses the password only during sign-in and stores the resulting session. Successful reauthentication updates the session in the Plus entry. The reading cache is kept per billing account and integration entry. It contains readings and timestamps and excludes login credentials. Home Assistant history and backups may also hold that data.
 
 An issue report can include the integration version, Home Assistant version, `data_status`, a redacted `last_error`, `missing`, `cached_fields`, and an approximate time. Before sharing screenshots or YAML, mask phone numbers, billing account numbers, names, addresses, and any entity names or IDs that contain them. Remove usage and bill figures, login QR codes, verification codes, passwords, and session tokens. [Project issue tracker](https://github.com/pangweili123/ha-csg-power-grid/issues)

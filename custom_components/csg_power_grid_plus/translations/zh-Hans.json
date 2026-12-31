@@ -44,6 +44,13 @@
       "reauth_confirm": {
         "title": "重新登录账号",
         "description": "请使用原账号重新登录"
+      },
+      "migrate": {
+        "title": "从旧版迁移",
+        "description": "找到同一登录账号下已停用的旧版配置。勾选后会向南网核对全部旧缴费号。不勾选则从空配置开始。原实体 ID 和历史记录留在旧版。",
+        "data": {
+          "import_legacy": "导入缴费号和更新间隔"
+        }
       }
     },
     "error": {
@@ -53,7 +60,8 @@
       "invalid_password_length": "请输入 8 到 16 位密码",
       "wrong_account": "请使用此集成原先绑定的手机号",
       "qr_not_scanned": "扫描二维码并确认登录",
-      "qr_expired": "二维码已过期，请刷新后重新扫码"
+      "qr_expired": "二维码已过期，请刷新后重新扫码",
+      "legacy_changed": "旧配置已变化，或部分缴费号已解绑或已添加。请核对旧配置，也可取消勾选后手动添加。"
     },
     "abort": {
       "reauth_successful": "登录成功",

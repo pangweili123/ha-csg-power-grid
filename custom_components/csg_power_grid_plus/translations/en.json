@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose a sign-in method",
+        "description": "Sign in to your China Southern Power Grid account.",
+        "menu_options": {
+          "sms_login": "SMS code",
+          "sms_pwd_login": "Password and SMS code",
+          "csg_qr_login": "Scan with the CSG app",
+          "wx_qr_login": "Scan with WeChat",
+          "ali_qr_login": "Scan with Alipay"
+        }
+      },
+      "sms_login": {
+        "title": "Sign in to CSG",
+        "description": "Enter your mobile number to receive an SMS code.",
+        "data": {
+          "username": "Mobile number"
+        }
+      },
+      "sms_pwd_login": {
+        "title": "Sign in to CSG",
+        "description": "Enter your mobile number and password, then confirm the SMS code.",
+        "data": {
+          "username": "Mobile number",
+          "password": "Password"
+        }
+      },
+      "validate_sms_code": {
+        "title": "Verify your mobile number",
+        "description": "Enter the code from the SMS message.",
+        "data": {
+          "sms_code": "SMS code"
+        }
+      },
+      "qr_login": {
+        "title": "Scan to sign in",
+        "description": "{description}",
+        "data": {
+          "refresh_qr_code": "Refresh QR code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "Use the same CSG account you used when adding this integration."
+      },
+      "migrate": {
+        "title": "Migrate from the previous integration",
+        "description": "Found one disabled entry with this login. Check the box to verify every previous billing account against CSG. Leave it unchecked to start fresh. History and entity IDs stay with the previous integration.",
+        "data": {
+          "import_legacy": "Import billing accounts and update interval"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach CSG. Try again later.",
+      "invalid_auth": "Invalid sign-in details.",
+      "invalid_phone": "Enter an 11-digit mobile number.",
+      "invalid_password_length": "Enter a password with 8 to 16 characters.",
+      "wrong_account": "Use the original mobile number for this entry.",
+      "qr_not_scanned": "Scan the QR code and confirm sign-in.",
+      "qr_expired": "This QR code expired. Refresh it and scan again.",
+      "legacy_changed": "The previous entry changed or a billing account is unavailable. Check the old entry or continue without importing."
+    },
+    "abort": {
+      "reauth_successful": "Signed in successfully.",
+      "already_configured": "This account is already configured.",
+      "wrong_account": "The account does not match. Sign in using the original account.",
+      "identity_unavailable": "Unable to confirm your identity. Sign in again.",
+      "reauth_entry_missing": "The original configuration entry is missing."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Choose an action"
+      },
+      "add_account": {
+        "title": "Choose an electricity billing account"
+      },
+      "settings": {
+        "title": "Settings",
+        "data": {
+          "update_interval": "Update interval in seconds"
+        }
+      }
+    },
+    "abort": {
+      "no_account": "No billing accounts are linked to this login.",
+      "all_added": "All available billing accounts have been added.",
+      "account_already_added": "Already added. Reopen the options to select a different account.",
+      "cannot_connect": "Cannot reach CSG. Try again later.",
+      "reauth_required": "Sign in to CSG again before adding a billing account."
+    }
+  }
+}

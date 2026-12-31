@@ -44,6 +44,13 @@
       "reauth_confirm": {
         "title": "Sign in again",
         "description": "Use the same CSG account you used when adding this integration."
+      },
+      "migrate": {
+        "title": "Migrate from the previous integration",
+        "description": "Found one disabled entry with this login. Check the box to verify every previous billing account against CSG. Leave it unchecked to start fresh. History and entity IDs stay with the previous integration.",
+        "data": {
+          "import_legacy": "Import billing accounts and update interval"
+        }
       }
     },
     "error": {
@@ -53,7 +60,8 @@
       "invalid_password_length": "Enter a password with 8 to 16 characters.",
       "wrong_account": "Use the original mobile number for this entry.",
       "qr_not_scanned": "Scan the QR code and confirm sign-in.",
-      "qr_expired": "This QR code expired. Refresh it and scan again."
+      "qr_expired": "This QR code expired. Refresh it and scan again.",
+      "legacy_changed": "The previous entry changed or a billing account is unavailable. Check the old entry or continue without importing."
     },
     "abort": {
       "reauth_successful": "Signed in successfully.",

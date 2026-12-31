@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Mapping
 from html import escape
 from typing import Any
 
@@ -62,6 +63,8 @@ from .csg_client import (
 )
 
 FlowResult = config_entries.ConfigFlowResult
+_LEGACY_DOMAIN = "china_southern_power_grid_stat"
+_IMPORT_LEGACY = "import_legacy"
 _ERROR_WRONG_ACCOUNT = "wrong_account"
 _QR_SCHEMA = vol.Schema({vol.Required(CONF_REFRESH_QR_CODE, default=False): bool})
 _PASSWORD_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
@@ -77,6 +80,8 @@ class CSGConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Keep login credentials in the flow instance only."""
         super().__init__()
         self._login_data: dict[str, Any] = {}
+        self._pending_entry: dict[str, Any] | None = None
+        self._legacy_selection: tuple[str, frozenset[str], int] | None = None
 
     @staticmethod
     @callback
@@ -94,6 +99,7 @@ class CSGConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         Let user choose the login method.
         """
         self._login_data.clear()
+        self._pending_entry = self._legacy_selection = None
         return self.async_show_menu(
             step_id=STEP_USER,
             menu_options=[
@@ -370,9 +376,93 @@ class CSGConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             },
             CONF_UPDATED_AT: updated_at,
         }
+        selection = self._legacy_for(username)
+        if selection is not None:
+            self._pending_entry = data
+            self._legacy_selection = selection
+            return await self.async_step_migrate()
+        return self._create_plus_entry(data)
+
+    def _legacy_for(self, username: str) -> tuple[str, frozenset[str], int] | None:
+        """Read only billing references and interval from one disabled matching entry."""
+        matches = [
+            entry for entry in self.hass.config_entries.async_entries(_LEGACY_DOMAIN)
+            if getattr(entry, "disabled_by", None) is not None
+            and entry.data.get(CONF_USERNAME) == username
+            and entry.unique_id in (None, f"CSG-{username}")
+        ]
+        if len(matches) != 1:
+            return None
+        entry = matches[0]
+        accounts = entry.data.get(CONF_ELE_ACCOUNTS)
+        if not isinstance(accounts, Mapping) or not accounts or any(
+            not isinstance(key, str) or not key.strip() for key in accounts
+        ):
+            return None
+        settings = entry.data.get(CONF_SETTINGS)
+        seconds = settings.get(CONF_UPDATE_INTERVAL) if isinstance(settings, Mapping) else None
+        if type(seconds) is not int or not 60 <= seconds <= 86400 * 365:
+            seconds = DEFAULT_UPDATE_INTERVAL
+        return entry.entry_id, frozenset(accounts), seconds
+
+    def _create_plus_entry(self, data: dict[str, Any]) -> FlowResult:
+        self._pending_entry = self._legacy_selection = None
+        self._abort_if_unique_id_configured()
         return self.async_create_entry(
-            title=f"CSG-{username}",
+            title=f"CSG Plus · ••••{data[CONF_USERNAME][-4:]}",
             data=data,
+        )
+
+    async def async_step_migrate(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Require fresh authorization and active consent. Never write to the old entry."""
+        data, selection = self._pending_entry, self._legacy_selection
+        if data is None or selection is None:
+            return self.async_abort(reason="identity_unavailable")
+        errors = {}
+        if user_input is not None:
+            if user_input.get(_IMPORT_LEGACY) is not True:
+                return self._create_plus_entry(data)
+            username = data[CONF_USERNAME]
+            if self._legacy_for(username) != selection:
+                errors[CONF_GENERAL_ERROR] = "legacy_changed"
+            else:
+                try:
+                    # Never trust old bindings or transfer old account objects.
+                    linked = await self.hass.async_add_executor_job(
+                        CSGOptionsFlowHandler._get_linked_accounts, data[CONF_AUTH_TOKEN]
+                    )
+                except (NotLoggedIn, InvalidCredentials, ConfigEntryAuthFailed):
+                    self._pending_entry = self._legacy_selection = None
+                    return self.async_abort(reason="identity_unavailable")
+                except _SERVICE_ERRORS:
+                    errors[CONF_GENERAL_ERROR] = ERROR_CANNOT_CONNECT
+                else:
+                    _, wanted, interval = selection
+                    existing = {
+                        number
+                        for entry in self.hass.config_entries.async_entries(DOMAIN)
+                        for number in entry.data.get(CONF_ELE_ACCOUNTS, {})
+                    }
+                    current = [item for item in linked if item.account_number in wanted]
+                    if (
+                        self._legacy_for(username) != selection
+                        or not existing.isdisjoint(wanted)
+                        or len(current) != len(wanted)
+                        or {item.account_number for item in current} != wanted
+                    ):
+                        errors[CONF_GENERAL_ERROR] = "legacy_changed"
+                    else:
+                        data[CONF_ELE_ACCOUNTS] = {
+                            item.account_number: item.dump() for item in current
+                        }
+                        data[CONF_SETTINGS] = {CONF_UPDATE_INTERVAL: interval}
+                        return self._create_plus_entry(data)
+        return self.async_show_form(
+            step_id="migrate",
+            data_schema=vol.Schema({vol.Required(_IMPORT_LEGACY, default=False): bool}),
+            errors=errors,
         )
 
     async def async_step_reauth(self, entry_data: dict[str, Any]) -> FlowResult:

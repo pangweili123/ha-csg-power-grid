@@ -1,5 +1,6 @@
 {
-  "name": "南方电网用电统计 2.0 · CSG Power Grid",
+  "name": "南方电网用电统计增强版 · CSG Power Grid Plus",
   "homeassistant": "2026.2.3",
+  "country": "CN",
   "render_readme": true
 }

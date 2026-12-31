@@ -85,12 +85,12 @@ def install_ha_stubs():
 install_ha_stubs()
 has_cached_data = AsyncMock(return_value=False)
 clear_entry_cache = AsyncMock()
-module("china_southern_power_grid_stat.cache_data", has_cached_data=has_cached_data,
+module("csg_power_grid_plus.cache_data", has_cached_data=has_cached_data,
        clear_entry_cache=clear_entry_cache, meter_store=object)
 
-import china_southern_power_grid_stat as integration
-from china_southern_power_grid_stat import config_flow
-from china_southern_power_grid_stat.csg_client import CSGAPIError, NotLoggedIn
+import csg_power_grid_plus as integration
+from csg_power_grid_plus import config_flow
+from csg_power_grid_plus.csg_client import CSGAPIError, NotLoggedIn
 
 ACCOUNT = "0" * 10 + "1"
 OLD = uuid4().hex
@@ -278,7 +278,7 @@ class AuthenticationTests(unittest.IsolatedAsyncioTestCase):
         )
         result = await self.flow.async_step_validate_sms_code({"sms_code": "0" * 6})
         self.assertEqual(result["type"], "create_entry")
-        self.assertEqual(result["title"], f"CSG-{OTHER_ACCOUNT}")
+        self.assertEqual(result["title"], f"CSG Plus · ••••{OTHER_ACCOUNT[-4:]}")
         self.assertNotIn("password", result["data"])
         self.assertNotIn("user_data", self.flow.context)
         self.assertFalse(self.flow._login_data)

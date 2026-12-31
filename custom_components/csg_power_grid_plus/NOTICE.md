@@ -13,4 +13,10 @@ This derivative of [CubicPill's integration v1.2.0](https://github.com/CubicPill
 | `strings.json`, `translations/*.json` | 登录与异常提示 / Sign-in messages and error translations |
 | `manifest.json` | 独立发布信息 / Independent version, maintainership and support links |
 
-`const.py`, `csg_client/const.py` and `utils.py` are unchanged from v1.2.0. The shared protocol parameters and service public key in `csg_client/const.py` come from upstream. Users sign in with their own accounts. 上游协议参数和服务公钥由原作提供，用户的登录会话由各自的 Home Assistant 管理。
+`csg_client/const.py` and `utils.py` are unchanged from v1.2.0. The shared protocol parameters and service public key in `csg_client/const.py` come from upstream. Users sign in with their own accounts. 上游协议参数和服务公钥由原作提供，用户的登录会话由各自的 Home Assistant 管理。
+
+## 2.1.0 · 2026-12-31
+
+`pangweili123/ha-csg-power-grid` 在上述版本基础上改用独立集成域 `csg_power_grid_plus`，新增原创图标、分类、双语迁移提示和用户主动选择的缴费号迁移。保留原作者署名及 GNU GPL v3 许可。
+
+For this release the maintainer changed the integration folder and `const.py` domain, added original icons and updated the manifest, sensor labels and version. The configuration flow and translations now support optional migration with fresh sign-in. The unmodified upstream client constants remain under GPL v3.

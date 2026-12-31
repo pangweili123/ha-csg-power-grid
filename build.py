@@ -5,13 +5,14 @@ import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-DOMAIN = "china_southern_power_grid_stat"
+DOMAIN = "csg_power_grid_plus"
 COMPONENT = ROOT / "custom_components" / DOMAIN
 FILES = {
     "__init__.py", "cache_data.py", "config_flow.py", "const.py",
     "csg_client/__init__.py", "csg_client/const.py", "manifest.json",
     "readings.py", "sensor.py", "strings.json", "translations/en.json",
     "translations/zh-Hans.json", "utils.py", "LICENSE", "NOTICE.md",
+    "brand/icon.png", "brand/icon@2x.png",
 }
 
 
@@ -21,7 +22,7 @@ def build():
     if actual != FILES:
         raise ValueError("Unexpected component contents. Check the file list.")
     manifest = json.loads((COMPONENT / "manifest.json").read_bytes())
-    if manifest["domain"] != DOMAIN or manifest["version"] != "2.0.0":
+    if manifest["domain"] != DOMAIN or manifest["version"] != "2.1.0":
         raise ValueError("Unexpected domain or version")
     if (ROOT / "LICENSE").read_bytes() != (COMPONENT / "LICENSE").read_bytes():
         raise ValueError("Package and project licenses must match")

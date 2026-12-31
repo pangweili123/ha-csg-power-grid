@@ -218,7 +218,7 @@ class CSGBaseSensor(
         """Return the device info."""
         return DeviceInfo(
             identifiers={(DOMAIN, self._account_number)},
-            name=f"CSGAccount-{self._account_number}",
+            name=f"CSG Plus · ••••{str(self._account_number)[-4:]}",
             manufacturer="CSG",
             model="CSG Virtual Electricity Meter",
         )
@@ -588,7 +588,7 @@ class CSGCoordinator(DataUpdateCoordinator):
                 "next_retry": finished + self.update_interval if (retry or limited or faults) and not self._expired else None,
                 "last_error": reason,
                 "details": {"missing": missing, "cached_fields": cached, "retry_level": self._failures,
-                            "update_interval_seconds": interval, "version": "2.0.0"},
+                            "update_interval_seconds": interval, "version": "2.1.0"},
             })
         if self._expired:
             raise ConfigEntryAuthFailed("南网登录已失效，请打开设备与服务重新认证")
