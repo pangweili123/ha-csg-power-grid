@@ -1,0 +1,61 @@
+# Paste into Add card → Manual and replace every sensor.csg_example_* with your actual entity ID.
+type: vertical-stack
+cards:
+  - type: entities
+    title: Usage and account
+    entities:
+      - entity: sensor.csg_example_balance
+        name: Account balance
+      - entity: sensor.csg_example_arrears
+        name: Outstanding charges
+      - entity: sensor.csg_example_yesterday_kwh
+        name: Yesterday's usage
+      - type: attribute
+        entity: sensor.csg_example_latest_day_kwh
+        attribute: latest_day_date
+        name: Latest usage date
+      - entity: sensor.csg_example_latest_day_kwh
+        name: Latest daily usage
+      - entity: sensor.csg_example_latest_day_cost
+        name: Latest daily charge
+  - type: entities
+    title: Billing periods
+    entities:
+      - entity: sensor.csg_example_this_month_total_usage
+        name: This month's usage
+      - entity: sensor.csg_example_this_month_total_cost
+        name: This month's charges
+      - entity: sensor.csg_example_last_month_total_usage
+        name: Last month's usage
+      - entity: sensor.csg_example_last_month_total_cost
+        name: Last month's charges
+      - entity: sensor.csg_example_this_year_total_usage
+        name: This year's billed usage
+      - entity: sensor.csg_example_this_year_total_cost
+        name: This year's billed charges
+      - entity: sensor.csg_example_last_year_total_usage
+        name: Last year's billed usage
+      - entity: sensor.csg_example_last_year_total_cost
+        name: Last year's billed charges
+  - type: entities
+    title: Current pricing tier
+    entities:
+      - entity: sensor.csg_example_current_ladder
+        name: Current tier
+      - entity: sensor.csg_example_current_ladder_remaining_kwh
+        name: Remaining usage in tier
+      - entity: sensor.csg_example_current_ladder_tariff
+        name: Current price per kWh
+  - type: entities
+    title: CSG query diagnostics
+    entities:
+      - entity: sensor.csg_example_data_status
+        name: CSG data status
+      - entity: sensor.csg_example_last_success
+        name: Last successful query
+      - entity: sensor.csg_example_last_attempt
+        name: Last query attempt
+      - entity: sensor.csg_example_last_error
+        name: Last error
+      - entity: sensor.csg_example_next_retry
+        name: Next retry

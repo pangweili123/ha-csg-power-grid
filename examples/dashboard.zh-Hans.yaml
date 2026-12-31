@@ -1,0 +1,61 @@
+# 整体粘贴到「添加卡片 → 手动」，替换每个 sensor.csg_example_* 为你的实际实体 ID。
+type: vertical-stack
+cards:
+  - type: entities
+    title: 用电与账户
+    entities:
+      - entity: sensor.csg_example_balance
+        name: 账户余额
+      - entity: sensor.csg_example_arrears
+        name: 账户欠费
+      - entity: sensor.csg_example_yesterday_kwh
+        name: 昨日用电量
+      - type: attribute
+        entity: sensor.csg_example_latest_day_kwh
+        attribute: latest_day_date
+        name: 最新用电日期
+      - entity: sensor.csg_example_latest_day_kwh
+        name: 最新日电量
+      - entity: sensor.csg_example_latest_day_cost
+        name: 最新日电费
+  - type: entities
+    title: 账期统计
+    entities:
+      - entity: sensor.csg_example_this_month_total_usage
+        name: 本月用电量
+      - entity: sensor.csg_example_this_month_total_cost
+        name: 本月电费
+      - entity: sensor.csg_example_last_month_total_usage
+        name: 上月用电量
+      - entity: sensor.csg_example_last_month_total_cost
+        name: 上月电费
+      - entity: sensor.csg_example_this_year_total_usage
+        name: 本年账单用电量
+      - entity: sensor.csg_example_this_year_total_cost
+        name: 本年账单电费
+      - entity: sensor.csg_example_last_year_total_usage
+        name: 上年账单用电量
+      - entity: sensor.csg_example_last_year_total_cost
+        name: 上年账单电费
+  - type: entities
+    title: 当前阶梯
+    entities:
+      - entity: sensor.csg_example_current_ladder
+        name: 当前档位
+      - entity: sensor.csg_example_current_ladder_remaining_kwh
+        name: 本档剩余电量
+      - entity: sensor.csg_example_current_ladder_tariff
+        name: 本档每千瓦时电价
+  - type: entities
+    title: 南网查询诊断
+    entities:
+      - entity: sensor.csg_example_data_status
+        name: 南网数据状态
+      - entity: sensor.csg_example_last_success
+        name: 最近成功查询
+      - entity: sensor.csg_example_last_attempt
+        name: 最近尝试查询
+      - entity: sensor.csg_example_last_error
+        name: 南网异常原因
+      - entity: sensor.csg_example_next_retry
+        name: 下次重试
