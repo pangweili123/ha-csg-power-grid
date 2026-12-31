@@ -23,7 +23,7 @@
         "title": "登录南方电网",
         "description": "使用手机号、密码和短信验证码登录",
         "data": {
-          "username": "手机号",
+          "username": "南网账号绑定的手机号",
           "password": "密码"
         }
       },
@@ -90,7 +90,7 @@
       "no_account": "账户未绑定缴费号",
       "all_added": "没有可添加到此集成的缴费号",
       "account_already_added": "此缴费号已添加，请重新打开配置选项选择其他缴费号",
-      "cannot_connect": "暂时无法连接南方电网，请稍后再试",
+      "cannot_connect": "暂时无法获取已绑定的缴费号，请检查网络后重试。",
       "reauth_required": "请重新登录南方电网后再添加缴费号"
     }
   }

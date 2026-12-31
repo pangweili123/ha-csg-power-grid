@@ -23,7 +23,7 @@
         "title": "Sign in to CSG",
         "description": "Enter your mobile number and password, then confirm the SMS code.",
         "data": {
-          "username": "Mobile number",
+          "username": "Mobile number linked to your CSG account",
           "password": "Password"
         }
       },
@@ -90,7 +90,7 @@
       "no_account": "No billing accounts are linked to this login.",
       "all_added": "All available billing accounts have been added.",
       "account_already_added": "Already added. Reopen the options to select a different account.",
-      "cannot_connect": "Cannot reach CSG. Try again later.",
+      "cannot_connect": "Could not retrieve the linked billing accounts. Check your connection and try again.",
       "reauth_required": "Sign in to CSG again before adding a billing account."
     }
   }
